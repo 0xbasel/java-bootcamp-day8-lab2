@@ -67,8 +67,8 @@ public class Main {
 
         // 4. Create a method to reverse an array of integers. Implement the method without creating a new array.
         int[] originalArr = {5, 4, 3, 2, 1};
-        int[] reversedArr = reverseArray(originalArr);
-        System.out.println("Reversed array: " + Arrays.toString(reversedArr));
+        reverseArray(originalArr);
+        System.out.println("Array after reverse: " + Arrays.toString(originalArr));
 
         /*
          5. Write a menu driven Java program with following option:
@@ -182,14 +182,7 @@ public class Main {
         in.nextLine();
         String password = in.nextLine();
 
-        int totalScore = checkLength(password) + checkSpecialCharacters(password) + checkUpperCaseLowerCase(password);
-        if (totalScore >= 8) {
-            System.out.println("Password is strong.");
-        } else if (totalScore >= 5) {
-            System.out.println("Password is moderately strong.");
-        } else {
-            System.out.println("Password is weak.");
-        }
+        checkPassword(password);
 
         // 8. Create a method that generates the Fibonacci sequence up to a specified number of terms.
         System.out.print("Enter the number of Fibonacci terms to generate: ");
@@ -204,16 +197,16 @@ public class Main {
     }
 
     // 4. Create a method to reverse an array of integers. Implement the method without creating a new array.
-    public static int[] reverseArray(int[] arr) {
-        int[] reversedArray = new int[arr.length];
-
-        int j = 0;
-        for (int i = arr.length - 1; i >= 0; i--) {
-            reversedArray[j] = arr[i];
-            j++;
+    public static void reverseArray(int[] arr) {
+        int i = 0;
+        int j = arr.length - 1;
+        while (i < j) {
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            i++;
+            j--;
         }
-
-        return reversedArray;
     }
 
     // 6. Create a method that generates a random number within a given range.
@@ -268,6 +261,17 @@ public class Main {
             return 3;
         } else {
             return 0;
+        }
+    }
+
+    public static void checkPassword(String password) {
+        int totalScore = checkLength(password) + checkSpecialCharacters(password) + checkUpperCaseLowerCase(password);
+        if (totalScore >= 8) {
+            System.out.println("Password is strong.");
+        } else if (totalScore >= 5) {
+            System.out.println("Password is moderately strong.");
+        } else {
+            System.out.println("Password is weak.");
         }
     }
 
